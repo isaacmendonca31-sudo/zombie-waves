@@ -1,0 +1,35 @@
+{
+ "background_color": "#0d1020",
+ "categories": [
+  "games"
+ ],
+ "description": "Sobreviva às ondas de zumbis, monte sua build e derrote os bosses — sozinho ou em duo online.",
+ "display": "fullscreen",
+ "icons": [
+  {
+   "purpose": "any",
+   "sizes": "192x192",
+   "src": "assets/icons/icon-192.png",
+   "type": "image/png"
+  },
+  {
+   "purpose": "any",
+   "sizes": "512x512",
+   "src": "assets/icons/icon-512.png",
+   "type": "image/png"
+  },
+  {
+   "purpose": "maskable",
+   "sizes": "512x512",
+   "src": "assets/icons/icon-maskable-512.png",
+   "type": "image/png"
+  }
+ ],
+ "lang": "pt-BR",
+ "name": "Zombie Waves",
+ "orientation": "landscape",
+ "scope": ".",
+ "short_name": "Zombie Waves",
+ "start_url": ".",
+ "theme_color": "#0d1020"
+}

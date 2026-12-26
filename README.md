@@ -1,6 +1,6 @@
 # 🧟 Zombie Waves V3
 
-Jogo web de sobrevivência em ondas (estilo Vampire Survivors / Pixel Zombie Arena, com build de itens empilháveis inspirada em roguelikes como Risk of Rain — sem copiar nomes nem arte). Um arquivo só (`index.html`), sem build e sem imagens externas — sprites pixel desenhados por código em canvas. O código é comentado em português e organizado em sistemas (dados declarativos, input, simulação, diretor de spawn, colisão com spatial hash, render com culling, áudio, rede), pensado pra quem está estudando programação ler e mexer.
+Jogo web de sobrevivência em ondas (estilo Vampire Survivors / Pixel Zombie Arena, com build de itens empilháveis inspirada em roguelikes como Risk of Rain — sem copiar nomes nem arte). Sem build: HTML enxuto + CSS + módulos ES nativos + assets, servidos direto pelo GitHub Pages. Sprites do jogo desenhados por código em canvas; ícones/sprites do menu gerados em `assets/`. O código é comentado em português e organizado em sistemas (dados declarativos, input, simulação, diretor de spawn, colisão com spatial hash, render com culling, áudio, rede), pensado pra quem está estudando programação ler e mexer.
 
 ## Como jogar
 
@@ -27,7 +27,7 @@ Cada run rende **moedas** pra meta-progressão permanente no menu (5 upgrades co
 | 1 / 2 / 3 | Escolher recompensa ao subir de nível / abrir baú |
 | P / Esc | Pausar |
 
-No celular aparece joystick virtual e botões de habilidade.
+No celular: joystick flutuante (nasce onde o polegar esquerdo toca) e botões grandes de habilidade/ult/loja/torretta/árvore/pausa.
 
 ## O jogo (run de ~15 minutos)
 
@@ -50,3 +50,42 @@ Limitações honestas: depende da rede dos dois (Wi-Fi de casa costuma funcionar
 ## Performance
 
 Spatial hash pra colisão/vizinhos, pooling de projéteis/partículas/textos, culling no render, sprites pré-renderizados, HUD com dirty-check e timestep fixo com acumulador. Na simulação headless de teste, um tick com 300 zumbis levou ~2 ms (orçamento de 16,7 ms a 60 fps) na máquina de desenvolvimento.
+
+## 📱 No celular (PWA)
+
+O jogo é um **PWA instalável**: abre em tela cheia na paisagem, vibra ao tomar dano/subir de nível (dá pra desligar no menu), segura a tela acesa durante a partida e o modo single funciona offline depois da primeira visita. O duo continua precisando de internet.
+
+**Instalar:** abra o link do jogo no celular e toque em **📱 Instalar o jogo** no menu (quando aparecer), ou pelo navegador:
+
+- **Android (Chrome):** menu ⋮ → **Instalar app** / **Adicionar à tela inicial**.
+- **iPhone (Safari):** botão Compartilhar → **Adicionar à Tela de Início**.
+
+Dica: jogue com o celular **deitado (paisagem)** — em retrato aparece um aviso gentil, e ao tocar em jogar o jogo tenta entrar em tela cheia e travar a orientação (quando o navegador permite).
+
+## Estrutura do projeto
+
+Sem build e sem framework: o GitHub Pages serve os arquivos como estão, e o navegador carrega os módulos ES nativos direto.
+
+```
+index.html              página enxuta (menu, HUD e telas)
+css/style.css           visual + layout responsivo/mobile
+js/main.js              entrada: input (teclado/toque), telas e loop
+js/dados.js             tabelas do jogo (inimigos, armas, itens, classes…)
+js/estado.js            estado compartilhado, meta-progressão, mobile/PWA
+js/utils.js             matemática, pools e spatial hash
+js/combate.js           dano, status e proc chains
+js/armas.js             armas automáticas, habilidades e ults
+js/mundo.js             inimigos, bosses, diretor de spawn, eventos, farol
+js/escolhas.js          level-up, baús e loja
+js/simulacao.js         simulação em timestep fixo
+js/rede.js              duo via PeerJS (host autoritativo + snapshots)
+js/render.js            desenho em canvas e HUD
+js/sprites.js           sprites pixel por código (cache)
+js/audio.js             SFX e trilha procedural (WebAudio)
+assets/icons/           ícones do PWA (192/512/maskable/apple)
+assets/sprites/         sprite do menu e folha de sprites gerados
+manifest.webmanifest    manifesto do PWA
+sw.js                   service worker (cache offline do single)
+```
+
+Os módulos se importam entre si (imports circulares só entre funções, que o ES resolve). O estado que vários sistemas compartilham fica num objeto só (`estado`, em `js/estado.js`), porque módulo ES não deixa reatribuir variável importada. Web Worker ficou de fora de propósito: a simulação compartilha estado com render/rede o tempo todo, e separar isso complicaria o duo sem ganho claro — em vez disso, no celular o jogo limita partículas e reduz a qualidade sozinho se o aparelho engasgar.
