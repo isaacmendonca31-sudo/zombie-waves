@@ -1,4 +1,4 @@
-# 🧟 Pixel Zumbi Arena
+# 🧟 Zombie Waves
 
 Jogo web de sobrevivência em ondas, inspirado em Pixel Zombie Arena (Roblox) e Vampire Survivors. Um arquivo só (`index.html`), sem build e sem imagens externas — tudo desenhado em canvas.
 
