@@ -10,7 +10,9 @@ Abra o `index.html` no navegador (ou o link do GitHub Pages).
 - **Criar sala (duo)** — gera um código de 6 caracteres. Manda pra outra pessoa.
 - **Entrar na sala** — a outra pessoa abre o mesmo link, digita o código e entra.
 
-Antes de jogar, escolha **classe e skin** no menu (fica salvo no navegador).
+Antes de jogar, escolha **classe e skin** no menu (fica salvo no navegador). Também dá pra escolher **mapa** (Cemitério Neon ou Cidade em Ruínas) e **dificuldade** (Fácil, Normal ou Pesadelo) — no duo vale a escolha de quem cria a sala.
+
+Cada run rende **moedas** pra meta-progressão permanente no menu (dano, vida, velocidade e ímã, 5 níveis cada) e desbloqueia **conquistas**. Tudo salvo no navegador de cada jogador; no duo, cada um entra com seus próprios upgrades permanentes.
 
 ### Controles
 
@@ -36,6 +38,6 @@ No celular aparece joystick virtual e botões de habilidade.
 
 ## Como funciona o online
 
-Usa **PeerJS (WebRTC)**: os dois navegadores se conectam direto um no outro, sem servidor do jogo. Quem cria a sala é o **host** — roda a simulação inteira e manda o estado pro parceiro ~20x por segundo; quem entra manda só os comandos do teclado. O código da sala é o endereço da conexão.
+Usa **PeerJS (WebRTC)**: os dois navegadores se conectam direto um no outro, sem servidor do jogo. Quem cria a sala é o **host** — roda a simulação inteira e manda o estado pro parceiro ~15x por segundo; quem entra manda só os comandos do teclado. O código da sala é o endereço da conexão.
 
 Limitações honestas: depende da rede dos dois (Wi-Fi de casa costuma funcionar; rede corporativa/firewall pesado pode bloquear a conexão direta). Se o host fechar a aba, a partida acaba. O PeerJS é carregado de CDN só quando alguém cria/entra numa sala — o modo single não precisa de internet.
